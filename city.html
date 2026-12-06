@@ -1,0 +1,411 @@
+<!DOCTYPE html>
+<html lang="fr">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Mégapole animée - NomadScope</title>
+    <style>
+        /* =========================================
+           STYLES DE BASE ET NAVIGATION
+           ========================================= */
+        * {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+        }
+
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            background-color: #F9F6F0;
+            /* Sable clair */
+            color: #011627;
+            /* Bleu Nuit */
+        }
+
+        .top-nav {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            background-color: #011627;
+            padding: 15px 40px;
+            box-shadow: 0 4px 10px rgba(0, 0, 0, 0.1);
+            position: sticky;
+            top: 0;
+            z-index: 1000;
+        }
+
+        .top-nav .logo {
+            font-size: 1.5rem;
+            font-weight: bold;
+            color: #FF9F1C;
+            text-decoration: none;
+        }
+
+        .nav-links {
+            list-style-type: none;
+            display: flex;
+            gap: 30px;
+        }
+
+        .nav-links a {
+            text-decoration: none;
+            color: white;
+            font-weight: bold;
+            font-size: 1.1rem;
+            transition: color 0.3s;
+        }
+
+        .nav-links a:hover,
+        .nav-links a.active {
+            color: #2EC4B6;
+        }
+
+        /* =========================================
+           EN-TÊTE DE LA PAGE (HERO)
+           ========================================= */
+        .theme-hero {
+            background: linear-gradient(rgba(1, 22, 39, 0.7), rgba(1, 22, 39, 0.7)), url('https://images.unsplash.com/photo-1480714378408-67cf0d13bc1b?w=1600&auto=format&fit=crop&q=80') center/cover;
+            color: white;
+            text-align: center;
+            padding: 100px 20px;
+        }
+
+        .theme-hero h1 {
+            font-size: 3.5rem;
+            margin-bottom: 20px;
+            color: #FF9F1C;
+            /* Retour à l'orange pour les villes, pour l'énergie */
+        }
+
+        .theme-hero p {
+            font-size: 1.4rem;
+            max-width: 700px;
+            margin: 0 auto;
+            line-height: 1.6;
+        }
+
+        /* =========================================
+           GRILLE DES DESTINATIONS
+           ========================================= */
+        .destinations-container {
+            max-width: 1200px;
+            margin: 60px auto;
+            padding: 0 20px;
+        }
+
+        .section-title {
+            text-align: center;
+            font-size: 2.2rem;
+            margin-bottom: 50px;
+            color: #011627;
+        }
+
+        .destinations-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 40px;
+        }
+
+        .dest-card {
+            background-color: white;
+            border-radius: 15px;
+            overflow: hidden;
+            box-shadow: 0 10px 25px rgba(0, 0, 0, 0.08);
+            transition: transform 0.3s, box-shadow 0.3s;
+        }
+
+        .dest-card:hover {
+            transform: translateY(-10px);
+            box-shadow: 0 15px 35px rgba(0, 0, 0, 0.15);
+        }
+
+        .dest-image {
+            width: 100%;
+            height: 220px;
+            object-fit: cover;
+        }
+
+        .dest-content {
+            padding: 25px;
+        }
+
+        .dest-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: flex-start;
+            margin-bottom: 15px;
+        }
+
+        .dest-header h2 {
+            font-size: 1.6rem;
+            color: #011627;
+            margin-bottom: 5px;
+        }
+
+        .country-tag {
+            color: #2EC4B6;
+            font-weight: bold;
+            font-size: 1rem;
+        }
+
+        .weather-avg {
+            background-color: #FFF3E0;
+            color: #FF9F1C;
+            padding: 5px 12px;
+            border-radius: 15px;
+            font-size: 0.9rem;
+            font-weight: bold;
+            display: inline-flex;
+            align-items: center;
+            gap: 5px;
+        }
+
+        .dest-description {
+            color: #555;
+            font-size: 1rem;
+            line-height: 1.5;
+            margin-bottom: 20px;
+        }
+
+        .dest-stats {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 10px;
+            background-color: #F9F6F0;
+            padding: 15px;
+            border-radius: 10px;
+            font-size: 0.9rem;
+        }
+
+        .stat-item {
+            display: flex;
+            flex-direction: column;
+        }
+
+        .stat-label {
+            color: #888;
+            font-size: 0.8rem;
+            text-transform: uppercase;
+            letter-spacing: 0.5px;
+            margin-bottom: 3px;
+        }
+
+        .stat-value {
+            font-weight: bold;
+            color: #011627;
+        }
+
+        /* Bouton de retour */
+        .action-container {
+            text-align: center;
+            margin: 60px 0;
+        }
+
+        .btn-submit {
+            background-color: #FF9F1C;
+            color: white;
+            border: none;
+            padding: 15px 30px;
+            font-size: 1.2rem;
+            font-weight: bold;
+            border-radius: 8px;
+            cursor: pointer;
+            text-decoration: none;
+            transition: background-color 0.3s;
+            display: inline-block;
+        }
+
+        .btn-submit:hover {
+            background-color: #e88d15;
+        }
+
+        /* Responsive */
+        @media (max-width: 768px) {
+            .theme-hero h1 {
+                font-size: 2.5rem;
+            }
+
+            .nav-links {
+                gap: 15px;
+            }
+        }
+    </style>
+</head>
+
+<body>
+
+    <!-- Barre de navigation -->
+    <nav class="top-nav">
+        <a href="index.html" class="logo">🌍 NomadScope</a>
+        <ul class="nav-links">
+            <li><a href="index.html">Accueil</a></li>
+            <li><a href="plage.html">🏖️ Plage</a></li>
+            <li><a href="montagne.html">🏔️ Montagne</a></li>
+            <li><a href="city.html" class="active">🏙️ City</a></li>
+        </ul>
+    </nav>
+
+    <!-- En-tête immersif -->
+    <header class="theme-hero">
+        <h1>Mégapole animée</h1>
+        <p>Vibrez au rythme des métropoles qui ne dorment jamais. Un réseau de transports parfait, des événements tous
+            les soirs et la meilleure connexion internet de la planète.</p>
+    </header>
+
+    <!-- Contenu principal -->
+    <main class="destinations-container">
+        <h2 class="section-title">Les capitales de l'énergie</h2>
+
+        <div class="destinations-grid">
+
+            <!-- Carte Tokyo -->
+            <article class="dest-card">
+                <img src="./ressources/tokyo.jpg.webp" alt="Tokyo, Japon" class="dest-image">
+                <div class="dest-content">
+                    <div class="dest-header">
+                        <div>
+                            <h2>Tokyo</h2>
+                            <span class="country-tag">Japon</span>
+                        </div>
+                        <span class="weather-avg">🏙️ 15°C moy.</span>
+                    </div>
+                    <p class="dest-description">Le futur au présent. Entre gratte-ciels néon et temples paisibles, Tokyo
+                        offre la sécurité absolue, une gastronomie incroyable et une ponctualité inégalée pour vos
+                        réunions.</p>
+                    <div class="dest-stats">
+                        <div class="stat-item">
+                            <span class="stat-label">Coût total (Mois)</span>
+                            <span class="stat-value">~ 1 400 €</span>
+                        </div>
+                        <div class="stat-item">
+                            <span class="stat-label">Communauté</span>
+                            <span class="stat-value">Moyenne</span>
+                        </div>
+                        <div class="stat-item">
+                            <span class="stat-label">Internet</span>
+                            <span class="stat-value">Fibre Ultra-Rapide</span>
+                        </div>
+                        <div class="stat-item">
+                            <span class="stat-label">Meilleure saison</span>
+                            <span class="stat-value">Mars-Mai / Sept-Nov</span>
+                        </div>
+                    </div>
+                </div>
+            </article>
+
+            <!-- Carte New York -->
+            <article class="dest-card">
+                <img src="./ressources/new_york.avif" alt="New York, États-Unis" class="dest-image">
+                <div class="dest-content">
+                    <div class="dest-header">
+                        <div>
+                            <h2>New York</h2>
+                            <span class="country-tag">États-Unis</span>
+                        </div>
+                        <span class="weather-avg">🏙️ 13°C moy.</span>
+                    </div>
+                    <p class="dest-description">La ville qui ne dort jamais. Si votre budget le permet, c're le lieu
+                        ultime pour le networking, les événements culturels infinis et l'énergie créative à chaque coin
+                        de rue.</p>
+                    <div class="dest-stats">
+                        <div class="stat-item">
+                            <span class="stat-label">Coût total (Mois)</span>
+                            <span class="stat-value">~ 3 400 €</span>
+                        </div>
+                        <div class="stat-item">
+                            <span class="stat-label">Communauté</span>
+                            <span class="stat-value">Énorme</span>
+                        </div>
+                        <div class="stat-item">
+                            <span class="stat-label">Internet</span>
+                            <span class="stat-value">Excellent</span>
+                        </div>
+                        <div class="stat-item">
+                            <span class="stat-label">Meilleure saison</span>
+                            <span class="stat-value">Avril-Juin / Sept-Oct</span>
+                        </div>
+                    </div>
+                </div>
+            </article>
+
+            <!-- Carte Séoul -->
+            <article class="dest-card">
+                <img src="./ressources/seoul.jpg" alt="Séoul, Corée du Sud" class="dest-image">
+                <div class="dest-content">
+                    <div class="dest-header">
+                        <div>
+                            <h2>Séoul</h2>
+                            <span class="country-tag">Corée du Sud</span>
+                        </div>
+                        <span class="weather-avg">🏙️ 12°C moy.</span>
+                    </div>
+                    <p class="dest-description">La capitale de la K-Pop et des technologies. Avec le meilleur internet
+                        public au monde, ses immenses marchés de nuit et une culture fascinante, c'est l'Asie
+                        ultra-connectée.</p>
+                    <div class="dest-stats">
+                        <div class="stat-item">
+                            <span class="stat-label">Coût total (Mois)</span>
+                            <span class="stat-value">~ 1 250 €</span>
+                        </div>
+                        <div class="stat-item">
+                            <span class="stat-label">Communauté</span>
+                            <span class="stat-value">En croissance</span>
+                        </div>
+                        <div class="stat-item">
+                            <span class="stat-label">Internet</span>
+                            <span class="stat-value">Meilleur au monde</span>
+                        </div>
+                        <div class="stat-item">
+                            <span class="stat-label">Meilleure saison</span>
+                            <span class="stat-value">Mars-Mai / Sept-Nov</span>
+                        </div>
+                    </div>
+                </div>
+            </article>
+
+            <!-- Carte Londres -->
+            <article class="dest-card">
+                <img src="./ressources/londres.jpeg" alt="Londres, Royaume-Uni" class="dest-image">
+                <div class="dest-content">
+                    <div class="dest-header">
+                        <div>
+                            <h2>Londres</h2>
+                            <span class="country-tag">Royaume-Uni</span>
+                        </div>
+                        <span class="weather-avg">🏙️ 11°C moy.</span>
+                    </div>
+                    <p class="dest-description">L'épicentre financier et culturel européen. Des musées mondiaux
+                        gratuits, des parcs immenses et des espaces de coworking ultra-designs pour un réseau
+                        professionnel en or.</p>
+                    <div class="dest-stats">
+                        <div class="stat-item">
+                            <span class="stat-label">Coût total (Mois)</span>
+                            <span class="stat-value">~ 2 500 €</span>
+                        </div>
+                        <div class="stat-item">
+                            <span class="stat-label">Communauté</span>
+                            <span class="stat-value">Très importante</span>
+                        </div>
+                        <div class="stat-item">
+                            <span class="stat-label">Internet</span>
+                            <span class="stat-value">Excellent</span>
+                        </div>
+                        <div class="stat-item">
+                            <span class="stat-label">Meilleure saison</span>
+                            <span class="stat-value">Mai à Septembre</span>
+                        </div>
+                    </div>
+                </div>
+            </article>
+
+        </div>
+
+        <div class="action-container">
+            <a href="index.html" class="btn-submit">🔍 Calculer mon épargne pour ces destinations</a>
+        </div>
+    </main>
+
+</body>
+
+</html>

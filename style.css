@@ -1,0 +1,286 @@
+* {
+    box-sizing: border-box;
+    margin: 0;
+    padding: 0;
+}
+
+body {
+    font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+    background-color: #F9F6F0;
+    color: #011627;
+}
+
+.top-nav {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    background-color: #011627;
+    padding: 15px 40px;
+    box-shadow: 0 4px 10px rgba(0, 0, 0, 0.1);
+}
+
+.top-nav .logo {
+    font-size: 1.5rem;
+    font-weight: bold;
+    color: #FF9F1C;
+    cursor: pointer;
+}
+
+.nav-links {
+    list-style-type: none;
+    display: flex;
+    gap: 30px;
+}
+
+.nav-links a {
+    text-decoration: none;
+    color: white;
+    font-weight: bold;
+    font-size: 1.1rem;
+    transition: color 0.3s;
+}
+
+.nav-links a:hover,
+.nav-links a.active {
+    color: #2EC4B6;
+}
+
+.hero {
+    background: linear-gradient(135deg, #2EC4B6 0%, #011627 100%);
+    color: white;
+    text-align: center;
+    padding: 80px 20px;
+}
+
+.hero h1 {
+    font-size: 2.5rem;
+    margin-bottom: 15px;
+}
+
+.hero p {
+    font-size: 1.2rem;
+    margin-bottom: 40px;
+}
+
+#formulaire {
+    background-color: white;
+    padding: 30px;
+    border-radius: 15px;
+    max-width: 500px;
+    margin: 0 auto;
+    box-shadow: 0 10px 20px rgba(0, 0, 0, 0.2);
+    color: #011627;
+
+}
+
+.input-group {
+    margin-bottom: 20px;
+    text-align: left;
+}
+
+.input-group label {
+    display: block;
+    margin-bottom: 5px;
+    font-weight: bold;
+}
+
+.input-group input,
+.input-group select {
+    width: 100%;
+    padding: 12px;
+    border: 1px solid #ccc;
+    border-radius: 8px;
+    font-size: 1rem;
+}
+
+.btn-submit {
+    background-color: #FF9F1C;
+    color: white;
+    border: none;
+    padding: 15px 20px;
+    width: 100%;
+    font-size: 1.2rem;
+    font-weight: bold;
+    border-radius: 8px;
+    cursor: pointer;
+    transition: background-color 0.3s;
+}
+
+.btn-submit:hover {
+    background-color: #e88d15;
+}
+
+.hidden {
+    display: none;
+}
+
+#resultat {
+    max-width: 800px;
+    margin: 50px auto;
+    padding: 20px;
+    text-align: center;
+}
+
+.result-card {
+    background-color: white;
+    border-radius: 15px;
+    overflow: hidden;
+    box-shadow: 0 10px 25px rgba(0, 0, 0, 0.1);
+    text-align: left;
+}
+
+.result-image {
+    width: 100%;
+    height: 300px;
+    object-fit: cover;
+    display: block;
+}
+
+.result-content {
+    padding: 30px;
+}
+
+.result-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: 15px;
+    flex-wrap: wrap;
+    gap: 10px;
+}
+
+.result-header h2 {
+    font-size: 1.8rem;
+    color: #011627;
+}
+
+.weather-badge {
+    background-color: #2EC4B6;
+    color: white;
+    padding: 6px 14px;
+    border-radius: 20px;
+    font-weight: bold;
+    font-size: 1rem;
+}
+
+.rent-info {
+    font-size: 1.1rem;
+    color: #555;
+    margin-bottom: 20px;
+}
+
+.savings-box {
+    background-color: #e6f8f6;
+    border-left: 5px solid #2EC4B6;
+    padding: 20px;
+    border-radius: 8px;
+    margin-bottom: 25px;
+}
+
+.savings-box .amount {
+    font-size: 1.6rem;
+    font-weight: bold;
+    color: #1b7a71;
+    display: block;
+    margin-top: 5px;
+}
+
+.savings-box.negative {
+    background-color: #fff0ed;
+    border-left: 5px solid #FF5A36;
+}
+
+.savings-box.negative .amount {
+    font-size: 1.2rem;
+    color: #d63615;
+}
+
+.btn-secondary {
+    background-color: #011627;
+    color: white;
+    border: none;
+    padding: 12px 20px;
+    font-size: 1rem;
+    font-weight: bold;
+    border-radius: 8px;
+    cursor: pointer;
+    transition: background-color 0.3s;
+}
+
+.btn-secondary:hover {
+    background-color: #1b364d;
+}
+
+.destinations {
+    max-width: 1000px;
+    margin: 60px auto;
+    text-align: center;
+    padding: 20px;
+}
+
+.destinations h2 {
+    margin-bottom: 30px;
+    font-size: 1.8rem;
+}
+
+.cards-container {
+    display: flex;
+    justify-content: center;
+    gap: 30px;
+    flex-wrap: wrap;
+}
+
+.preview-card {
+    background-color: white;
+    border-radius: 12px;
+    overflow: hidden;
+    width: 280px;
+    box-shadow: 0 5px 15px rgba(0, 0, 0, 0.05);
+    transition: transform 0.3;
+}
+
+.preview-card:hover {
+    transform: translateY(-5px);
+}
+
+.preview-card img {
+    width: 100%;
+    height: 180px;
+    object-fit: cover;
+}
+
+.preview-card h3 {
+    font-size: 1.3rem;
+    margin: 15px 0 5px;
+}
+
+.preview-card p {
+    color: #2EC4B6;
+    font-weight: bold;
+    margin-bottom: 15px;
+}
+
+.city-details {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 15px;
+    margin-bottom: 25px;
+    background-color: #f4f9f9;
+    padding: 20px;
+    border-radius: 8px;
+}
+
+.city-details p {
+    font-size: 1.05rem;
+    color: #444;
+}
+
+.city-details strong {
+    color: #011627;
+}
+
+@media (max-width: 600px) {
+    .city-details {
+        grid-template-columns: 1fr;
+    }
+}

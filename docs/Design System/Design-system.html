@@ -1,0 +1,177 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Design System - NomadScope</title>
+    <style>
+        /* =========================================
+           STYLES DE LA PAGE DOCUMENTATION 
+           (Pour présenter le design system proprement)
+           ========================================= */
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            background-color: #ffffff;
+            color: #333;
+            padding: 40px;
+            max-width: 1000px;
+            margin: 0 auto;
+        }
+        h1.ds-title {
+            border-bottom: 3px solid #2EC4B6;
+            padding-bottom: 10px;
+            margin-bottom: 40px;
+            color: #011627;
+        }
+        .ds-intro {
+            font-size: 1.1rem;
+            margin-bottom: 40px;
+            color: #555;
+            line-height: 1.5;
+        }
+        .ds-section {
+            margin-bottom: 50px;
+            padding: 30px;
+            background-color: #F9F6F0; /* Fond global de NomadScope pour voir le rendu réel */
+            border-radius: 12px;
+            border: 1px solid #e0dcd3;
+        }
+        .ds-section h2 {
+            margin-top: 0;
+            color: #011627;
+            margin-bottom: 30px;
+            font-size: 1.5rem;
+            border-bottom: 1px solid #ccc;
+            padding-bottom: 10px;
+        }
+        
+        /* =========================================
+           STYLES RÉELS DE NOMADSCOPE (EXTRAITS)
+           ========================================= */
+        
+        /* 1. Couleurs */
+        .color-palette { display: flex; gap: 20px; flex-wrap: wrap; }
+        .color-swatch { width: 140px; border-radius: 8px; overflow: hidden; box-shadow: 0 4px 6px rgba(0,0,0,0.1); text-align: center; }
+        .color-box { height: 80px; width: 100%; }
+        .color-info { padding: 10px; background: white; font-size: 0.9rem; color: #011627; }
+        .color-info strong { display: block; margin-bottom: 5px; }
+
+        /* 2. Typographie */
+        .text-primary { color: #011627; margin-bottom: 15px;}
+        
+        /* 3. Boutons */
+        .btn-submit {
+            background-color: #FF9F1C; color: white; border: none; padding: 15px 20px;
+            font-size: 1.2rem; font-weight: bold; border-radius: 8px; cursor: pointer; transition: background-color 0.3s;
+            display: inline-block;
+        }
+        .btn-submit:hover { background-color: #e88d15; }
+        
+        .btn-secondary {
+            background-color: #011627; color: white; border: none; padding: 12px 20px;
+            font-size: 1rem; font-weight: bold; border-radius: 8px; cursor: pointer; transition: background-color 0.3s;
+            display: inline-block;
+        }
+        .btn-secondary:hover { background-color: #1b364d; }
+
+        /* 4. Formulaires */
+        .input-group { margin-bottom: 20px; text-align: left; max-width: 400px;}
+        .input-group label { display: block; margin-bottom: 8px; font-weight: bold; color: #011627; }
+        .input-group input, .input-group select {
+            width: 100%; padding: 12px; border: 1px solid #ccc; border-radius: 8px; font-size: 1rem; box-sizing: border-box;
+        }
+
+        /* 5. Composants UI (Badges et Alertes) */
+        .weather-badge {
+            background-color: #2EC4B6; color: white; padding: 6px 14px;
+            border-radius: 20px; font-weight: bold; font-size: 1rem; display: inline-block;
+        }
+        
+        .savings-box {
+            background-color: #e6f8f6; border-left: 5px solid #2EC4B6; padding: 20px; border-radius: 8px; margin-bottom: 15px; color: #011627; max-width: 500px;
+        }
+        .savings-box .amount { font-size: 1.6rem; font-weight: bold; color: #1b7a71; display: block; margin-top: 5px; }
+        
+        .savings-box.negative { background-color: #fff0ed; border-left: 5px solid #FF5A36; }
+        .savings-box.negative .amount { font-size: 1.2rem; color: #d63615; }
+
+    </style>
+</head>
+<body>
+    <h1 class="ds-title">🎨 Design System : NomadScope</h1>
+    <p class="ds-intro">
+        Un <strong>Design System</strong> est la "boîte à outils visuelle" d'un projet. Il regroupe toutes les règles de style (couleurs, typographie) et les composants réutilisables (boutons, formulaires, encadrés) sur une seule page. <br><br>
+        En tant que développeur, s'y référer permet de garder une interface cohérente, de coder plus vite et d'éviter de réinventer un bouton à chaque nouvelle page du site. Voici celui de NomadScope :
+    </p>
+    
+    <div class="ds-section">
+        <h2>1. Couleurs (Color Palette)</h2>
+        <div class="color-palette">
+            <div class="color-swatch">
+                <div class="color-box" style="background-color: #F9F6F0;"></div>
+                <div class="color-info"><strong>Sable</strong>#F9F6F0<br><small>Fond principal</small></div>
+            </div>
+            <div class="color-swatch">
+                <div class="color-box" style="background-color: #011627;"></div>
+                <div class="color-info"><strong>Bleu Nuit</strong>#011627<br><small>Texte & Titres</small></div>
+            </div>
+            <div class="color-swatch">
+                <div class="color-box" style="background-color: #FF9F1C;"></div>
+                <div class="color-info"><strong>Orange Solaire</strong>#FF9F1C<br><small>Bouton Action</small></div>
+            </div>
+            <div class="color-swatch">
+                <div class="color-box" style="background-color: #2EC4B6;"></div>
+                <div class="color-info"><strong>Bleu Lagon</strong>#2EC4B6<br><small>Badges & Bordures</small></div>
+            </div>
+        </div>
+    </div>
+
+    <div class="ds-section">
+        <h2>2. Typographie</h2>
+        <h1 class="text-primary" style="font-size: 2.5rem;">Titre Principal (H1) - 2.5rem</h1>
+        <h2 class="text-primary" style="font-size: 1.8rem; border:none; padding:0;">Titre Secondaire (H2) - 1.8rem</h2>
+        <h3 class="text-primary" style="font-size: 1.3rem;">Titre de Carte (H3) - 1.3rem</h3>
+        <p class="text-primary">Texte courant (p) - 1rem. Police par défaut : <strong>'Segoe UI', Tahoma, Geneva, Verdana, sans-serif</strong>.</p>
+    </div>
+
+    <div class="ds-section">
+        <h2>3. Boutons (Buttons)</h2>
+        <button class="btn-submit">Bouton Principal (.btn-submit)</button>
+        <br><br>
+        <button class="btn-secondary">Bouton Secondaire (.btn-secondary)</button>
+    </div>
+
+    <div class="ds-section">
+        <h2>4. Formulaires (Inputs)</h2>
+        <div class="input-group">
+            <label for="sample-input">Label de champ :</label>
+            <input type="text" id="sample-input" placeholder="Ex: 2500">
+        </div>
+        <div class="input-group">
+            <label for="sample-select">Liste déroulante :</label>
+            <select id="sample-select">
+                <option>Bord de mer & Plage</option>
+                <option>Montagne & Nature</option>
+            </select>
+        </div>
+    </div>
+
+    <div class="ds-section">
+        <h2>5. Composants UI (UI Components)</h2>
+        <p style="margin-bottom: 10px; color: #011627; font-weight: bold;">Badge d'information :</p>
+        <span class="weather-badge">25 °C actuellement</span>
+        
+        <p style="margin-top: 30px; margin-bottom: 10px; color: #011627; font-weight: bold;">Encadré de succès (Épargne positive) :</p>
+        <div class="savings-box">
+            <span>Potentiel d'épargne estimé :</span>
+            <span class="amount">+ 1 200 € / mois</span>
+        </div>
+
+        <p style="margin-top: 30px; margin-bottom: 10px; color: #011627; font-weight: bold;">Encadré d'erreur (Budget insuffisant) :</p>
+        <div class="savings-box negative">
+            <span>Alerte budget :</span>
+            <span class="amount">Budget insuffisant pour cette destination (-300 € / mois).</span>
+        </div>
+    </div>
+</body>
+</html>

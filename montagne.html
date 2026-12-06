@@ -1,0 +1,411 @@
+<!DOCTYPE html>
+<html lang="fr">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Montagne & Nature - NomadScope</title>
+    <style>
+        /* =========================================
+           STYLES DE BASE ET NAVIGATION
+           ========================================= */
+        * {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+        }
+
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            background-color: #F9F6F0;
+            /* Sable clair */
+            color: #011627;
+            /* Bleu Nuit */
+        }
+
+        .top-nav {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            background-color: #011627;
+            padding: 15px 40px;
+            box-shadow: 0 4px 10px rgba(0, 0, 0, 0.1);
+            position: sticky;
+            top: 0;
+            z-index: 1000;
+        }
+
+        .top-nav .logo {
+            font-size: 1.5rem;
+            font-weight: bold;
+            color: #FF9F1C;
+            text-decoration: none;
+        }
+
+        .nav-links {
+            list-style-type: none;
+            display: flex;
+            gap: 30px;
+        }
+
+        .nav-links a {
+            text-decoration: none;
+            color: white;
+            font-weight: bold;
+            font-size: 1.1rem;
+            transition: color 0.3s;
+        }
+
+        .nav-links a:hover,
+        .nav-links a.active {
+            color: #2EC4B6;
+        }
+
+        /* =========================================
+           EN-TÊTE DE LA PAGE (HERO)
+           ========================================= */
+        .theme-hero {
+            background: linear-gradient(rgba(1, 22, 39, 0.6), rgba(1, 22, 39, 0.6)), url('https://images.unsplash.com/photo-1464822759023-fed622ff2c3b?w=1600&auto=format&fit=crop&q=80') center/cover;
+            color: white;
+            text-align: center;
+            padding: 100px 20px;
+        }
+
+        .theme-hero h1 {
+            font-size: 3.5rem;
+            margin-bottom: 20px;
+            color: #2EC4B6;
+            /* Bleu lagon pour le thème Montagne */
+        }
+
+        .theme-hero p {
+            font-size: 1.4rem;
+            max-width: 700px;
+            margin: 0 auto;
+            line-height: 1.6;
+        }
+
+        /* =========================================
+           GRILLE DES DESTINATIONS
+           ========================================= */
+        .destinations-container {
+            max-width: 1200px;
+            margin: 60px auto;
+            padding: 0 20px;
+        }
+
+        .section-title {
+            text-align: center;
+            font-size: 2.2rem;
+            margin-bottom: 50px;
+            color: #011627;
+        }
+
+        .destinations-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 40px;
+        }
+
+        .dest-card {
+            background-color: white;
+            border-radius: 15px;
+            overflow: hidden;
+            box-shadow: 0 10px 25px rgba(0, 0, 0, 0.08);
+            transition: transform 0.3s, box-shadow 0.3s;
+        }
+
+        .dest-card:hover {
+            transform: translateY(-10px);
+            box-shadow: 0 15px 35px rgba(0, 0, 0, 0.15);
+        }
+
+        .dest-image {
+            width: 100%;
+            height: 220px;
+            object-fit: cover;
+        }
+
+        .dest-content {
+            padding: 25px;
+        }
+
+        .dest-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: flex-start;
+            margin-bottom: 15px;
+        }
+
+        .dest-header h2 {
+            font-size: 1.6rem;
+            color: #011627;
+            margin-bottom: 5px;
+        }
+
+        .country-tag {
+            color: #FF9F1C;
+            font-weight: bold;
+            font-size: 1rem;
+        }
+
+        .weather-avg {
+            background-color: #E6F8F6;
+            color: #2EC4B6;
+            padding: 5px 12px;
+            border-radius: 15px;
+            font-size: 0.9rem;
+            font-weight: bold;
+            display: inline-flex;
+            align-items: center;
+            gap: 5px;
+        }
+
+        .dest-description {
+            color: #555;
+            font-size: 1rem;
+            line-height: 1.5;
+            margin-bottom: 20px;
+        }
+
+        .dest-stats {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 10px;
+            background-color: #F9F6F0;
+            padding: 15px;
+            border-radius: 10px;
+            font-size: 0.9rem;
+        }
+
+        .stat-item {
+            display: flex;
+            flex-direction: column;
+        }
+
+        .stat-label {
+            color: #888;
+            font-size: 0.8rem;
+            text-transform: uppercase;
+            letter-spacing: 0.5px;
+            margin-bottom: 3px;
+        }
+
+        .stat-value {
+            font-weight: bold;
+            color: #011627;
+        }
+
+        /* Bouton de retour */
+        .action-container {
+            text-align: center;
+            margin: 60px 0;
+        }
+
+        .btn-submit {
+            background-color: #FF9F1C;
+            color: white;
+            border: none;
+            padding: 15px 30px;
+            font-size: 1.2rem;
+            font-weight: bold;
+            border-radius: 8px;
+            cursor: pointer;
+            text-decoration: none;
+            transition: background-color 0.3s;
+            display: inline-block;
+        }
+
+        .btn-submit:hover {
+            background-color: #e88d15;
+        }
+
+        /* Responsive */
+        @media (max-width: 768px) {
+            .theme-hero h1 {
+                font-size: 2.5rem;
+            }
+
+            .nav-links {
+                gap: 15px;
+            }
+        }
+    </style>
+</head>
+
+<body>
+
+    <!-- Barre de navigation -->
+    <nav class="top-nav">
+        <a href="index.html" class="logo">🌍 NomadScope</a>
+        <ul class="nav-links">
+            <li><a href="index.html">Accueil</a></li>
+            <li><a href="plage.html">🏖️ Plage</a></li>
+            <li><a href="montagne.html" class="active">🏔️ Montagne</a></li>
+            <li><a href="city.html">🏙️ City</a></li>
+        </ul>
+    </nav>
+
+    <!-- En-tête immersif -->
+    <header class="theme-hero">
+        <h1>Montagne & Nature</h1>
+        <p>Prenez de l'altitude pour booster votre concentration. Respirez l'air pur, dévalez les pistes après le
+            travail ou randonnez le week-end dans des paysages grandioses.</p>
+    </header>
+
+    <!-- Contenu principal -->
+    <main class="destinations-container">
+        <h2 class="section-title">Nos sommets favoris</h2>
+
+        <div class="destinations-grid">
+
+            <!-- Carte Innsbruck -->
+            <article class="dest-card">
+                <!-- Image Wikimedia pour plus de fiabilité -->
+                <img src="./ressources/innsbruck.jpg" alt="Innsbruck, Autriche" class="dest-image">
+                <div class="dest-content">
+                    <div class="dest-header">
+                        <div>
+                            <h2>Innsbruck</h2>
+                            <span class="country-tag">Autriche</span>
+                        </div>
+                        <span class="weather-avg">🏔️ 12°C moy.</span>
+                    </div>
+                    <p class="dest-description">La capitale des Alpes. Vous pouvez littéralement prendre un funiculaire
+                        depuis le centre-ville pour aller skier, avant de redescendre télétravailler dans un café
+                        historique.</p>
+                    <div class="dest-stats">
+                        <div class="stat-item">
+                            <span class="stat-label">Coût total (Mois)</span>
+                            <span class="stat-value">~ 1 550 €</span>
+                        </div>
+                        <div class="stat-item">
+                            <span class="stat-label">Communauté</span>
+                            <span class="stat-value">Faible</span>
+                        </div>
+                        <div class="stat-item">
+                            <span class="stat-label">Internet</span>
+                            <span class="stat-value">Excellent</span>
+                        </div>
+                        <div class="stat-item">
+                            <span class="stat-label">Meilleure saison</span>
+                            <span class="stat-value">Déc. à Mars (Ski)</span>
+                        </div>
+                    </div>
+                </div>
+            </article>
+
+            <!-- Carte Tbilissi -->
+            <article class="dest-card">
+                <img src="./ressources/Tbilissi.jpeg" alt="Tbilissi, Géorgie" class="dest-image">
+                <div class="dest-content">
+                    <div class="dest-header">
+                        <div>
+                            <h2>Tbilissi</h2>
+                            <span class="country-tag">Géorgie</span>
+                        </div>
+                        <span class="weather-avg">🏔️ 15°C moy.</span>
+                    </div>
+                    <p class="dest-description">Entourée par le Caucase, Tbilissi est devenue le hub nomade le plus
+                        dynamique de l'Est. Un coût de la vie dérisoire, un visa d'un an gratuit et une gastronomie
+                        exceptionnelle.</p>
+                    <div class="dest-stats">
+                        <div class="stat-item">
+                            <span class="stat-label">Coût total (Mois)</span>
+                            <span class="stat-value">~ 850 €</span>
+                        </div>
+                        <div class="stat-item">
+                            <span class="stat-label">Communauté</span>
+                            <span class="stat-value">Très importante</span>
+                        </div>
+                        <div class="stat-item">
+                            <span class="stat-label">Internet</span>
+                            <span class="stat-value">Bon</span>
+                        </div>
+                        <div class="stat-item">
+                            <span class="stat-label">Meilleure saison</span>
+                            <span class="stat-value">Mai à Octobre</span>
+                        </div>
+                    </div>
+                </div>
+            </article>
+
+            <!-- Carte Medellín -->
+            <article class="dest-card">
+                <img src="./ressources/medellin.jpeg" alt="Medellín, Colombie" class="dest-image">
+                <div class="dest-content">
+                    <div class="dest-header">
+                        <div>
+                            <h2>Medellín</h2>
+                            <span class="country-tag">Colombie</span>
+                        </div>
+                        <span class="weather-avg">🏔️ 22°C moy.</span>
+                    </div>
+                    <p class="dest-description">Surnommée "la ville du printemps éternel", elle est perchée dans les
+                        Andes. Ses cafés spécialisés, sa végétation luxuriante et sa communauté nomade massive attirent
+                        le monde entier.</p>
+                    <div class="dest-stats">
+                        <div class="stat-item">
+                            <span class="stat-label">Coût total (Mois)</span>
+                            <span class="stat-value">~ 770 €</span>
+                        </div>
+                        <div class="stat-item">
+                            <span class="stat-label">Communauté</span>
+                            <span class="stat-value">Énorme</span>
+                        </div>
+                        <div class="stat-item">
+                            <span class="stat-label">Internet</span>
+                            <span class="stat-value">Bon</span>
+                        </div>
+                        <div class="stat-item">
+                            <span class="stat-label">Meilleure saison</span>
+                            <span class="stat-value">Toute l'année</span>
+                        </div>
+                    </div>
+                </div>
+            </article>
+
+            <!-- Carte Chamonix -->
+            <article class="dest-card">
+                <img src="./ressources/chamonix.jpg" alt="Chamonix, France" class="dest-image">
+                <div class="dest-content">
+                    <div class="dest-header">
+                        <div>
+                            <h2>Chamonix</h2>
+                            <span class="country-tag">France</span>
+                        </div>
+                        <span class="weather-avg">🏔️ 9°C moy.</span>
+                    </div>
+                    <p class="dest-description">Travaillez au pied du toit de l'Europe. Idéal pour les nomades au budget
+                        confortable qui souhaitent allier alpinisme, sports extrêmes et cadre de travail premium.</p>
+                    <div class="dest-stats">
+                        <div class="stat-item">
+                            <span class="stat-label">Coût total (Mois)</span>
+                            <span class="stat-value">~ 1 900 €</span>
+                        </div>
+                        <div class="stat-item">
+                            <span class="stat-label">Communauté</span>
+                            <span class="stat-value">Faible</span>
+                        </div>
+                        <div class="stat-item">
+                            <span class="stat-label">Internet</span>
+                            <span class="stat-value">Excellent</span>
+                        </div>
+                        <div class="stat-item">
+                            <span class="stat-label">Meilleure saison</span>
+                            <span class="stat-value">Juin à Sept. / Hiver</span>
+                        </div>
+                    </div>
+                </div>
+            </article>
+
+        </div>
+
+        <div class="action-container">
+            <a href="index.html" class="btn-submit">🔍 Calculer mon épargne pour ces destinations</a>
+        </div>
+    </main>
+
+</body>
+
+</html>

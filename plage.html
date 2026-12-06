@@ -1,0 +1,410 @@
+<!DOCTYPE html>
+<html lang="fr">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Plage & Soleil - NomadScope</title>
+    <style>
+        /* =========================================
+           STYLES DE BASE ET NAVIGATION
+           ========================================= */
+        * {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+        }
+
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            background-color: #F9F6F0;
+            /* Sable clair */
+            color: #011627;
+            /* Bleu Nuit */
+        }
+
+        .top-nav {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            background-color: #011627;
+            padding: 15px 40px;
+            box-shadow: 0 4px 10px rgba(0, 0, 0, 0.1);
+            position: sticky;
+            top: 0;
+            z-index: 1000;
+        }
+
+        .top-nav .logo {
+            font-size: 1.5rem;
+            font-weight: bold;
+            color: #FF9F1C;
+            text-decoration: none;
+        }
+
+        .nav-links {
+            list-style-type: none;
+            display: flex;
+            gap: 30px;
+        }
+
+        .nav-links a {
+            text-decoration: none;
+            color: white;
+            font-weight: bold;
+            font-size: 1.1rem;
+            transition: color 0.3s;
+        }
+
+        .nav-links a:hover,
+        .nav-links a.active {
+            color: #2EC4B6;
+        }
+
+        /* =========================================
+           EN-TÊTE DE LA PAGE (HERO)
+           ========================================= */
+        .theme-hero {
+            background: linear-gradient(rgba(1, 22, 39, 0.6), rgba(1, 22, 39, 0.6)), url('https://images.unsplash.com/photo-1507525428034-b723cf961d3e?w=1600&auto=format&fit=crop&q=80') center/cover;
+            color: white;
+            text-align: center;
+            padding: 100px 20px;
+        }
+
+        .theme-hero h1 {
+            font-size: 3.5rem;
+            margin-bottom: 20px;
+            color: #FF9F1C;
+        }
+
+        .theme-hero p {
+            font-size: 1.4rem;
+            max-width: 700px;
+            margin: 0 auto;
+            line-height: 1.6;
+        }
+
+        /* =========================================
+           GRILLE DES DESTINATIONS
+           ========================================= */
+        .destinations-container {
+            max-width: 1200px;
+            margin: 60px auto;
+            padding: 0 20px;
+        }
+
+        .section-title {
+            text-align: center;
+            font-size: 2.2rem;
+            margin-bottom: 50px;
+            color: #011627;
+        }
+
+        .destinations-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 40px;
+        }
+
+        .dest-card {
+            background-color: white;
+            border-radius: 15px;
+            overflow: hidden;
+            box-shadow: 0 10px 25px rgba(0, 0, 0, 0.08);
+            transition: transform 0.3s, box-shadow 0.3s;
+        }
+
+        .dest-card:hover {
+            transform: translateY(-10px);
+            box-shadow: 0 15px 35px rgba(0, 0, 0, 0.15);
+        }
+
+        .dest-image {
+            width: 100%;
+            height: 220px;
+            object-fit: cover;
+        }
+
+        .dest-content {
+            padding: 25px;
+        }
+
+        .dest-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: flex-start;
+            margin-bottom: 15px;
+        }
+
+        .dest-header h2 {
+            font-size: 1.6rem;
+            color: #011627;
+            margin-bottom: 5px;
+        }
+
+        .country-tag {
+            color: #2EC4B6;
+            font-weight: bold;
+            font-size: 1rem;
+        }
+
+        .weather-avg {
+            background-color: #FFF3E0;
+            color: #FF9F1C;
+            padding: 5px 12px;
+            border-radius: 15px;
+            font-size: 0.9rem;
+            font-weight: bold;
+            display: inline-flex;
+            align-items: center;
+            gap: 5px;
+        }
+
+        .dest-description {
+            color: #555;
+            font-size: 1rem;
+            line-height: 1.5;
+            margin-bottom: 20px;
+        }
+
+        .dest-stats {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 10px;
+            background-color: #F9F6F0;
+            padding: 15px;
+            border-radius: 10px;
+            font-size: 0.9rem;
+        }
+
+        .stat-item {
+            display: flex;
+            flex-direction: column;
+        }
+
+        .stat-label {
+            color: #888;
+            font-size: 0.8rem;
+            text-transform: uppercase;
+            letter-spacing: 0.5px;
+            margin-bottom: 3px;
+        }
+
+        .stat-value {
+            font-weight: bold;
+            color: #011627;
+        }
+
+        /* Bouton de retour */
+        .action-container {
+            text-align: center;
+            margin: 60px 0;
+        }
+
+        .btn-submit {
+            background-color: #FF9F1C;
+            color: white;
+            border: none;
+            padding: 15px 30px;
+            font-size: 1.2rem;
+            font-weight: bold;
+            border-radius: 8px;
+            cursor: pointer;
+            text-decoration: none;
+            transition: background-color 0.3s;
+            display: inline-block;
+        }
+
+        .btn-submit:hover {
+            background-color: #e88d15;
+        }
+
+        /* Responsive */
+        @media (max-width: 768px) {
+            .theme-hero h1 {
+                font-size: 2.5rem;
+            }
+
+            .nav-links {
+                gap: 15px;
+            }
+        }
+    </style>
+</head>
+
+<body>
+
+    <!-- Barre de navigation -->
+    <nav class="top-nav">
+        <a href="index.html" class="logo">🌍 NomadScope</a>
+        <ul class="nav-links">
+            <li><a href="index.html">Accueil</a></li>
+            <li><a href="plage.html" class="active">🏖️ Plage</a></li>
+            <li><a href="montagne.html">🏔️ Montagne</a></li>
+            <li><a href="city.html">🏙️ City</a></li>
+        </ul>
+    </nav>
+
+    <!-- En-tête immersif -->
+    <header class="theme-hero">
+        <h1>Bord de mer & Plage</h1>
+        <p>Travailler face à l'océan, profiter du soleil toute l'année et adopter un rythme de vie apaisé. Découvrez les
+            meilleures destinations pour concilier productivité et douceur de vivre.</p>
+    </header>
+
+    <!-- Contenu principal -->
+    <main class="destinations-container">
+        <h2 class="section-title">Nos destinations phares</h2>
+
+        <div class="destinations-grid">
+
+            <!-- Carte Bali -->
+            <article class="dest-card">
+                <img src="https://images.unsplash.com/photo-1537996194471-e657df975ab4?w=800&auto=format&fit=crop&q=80"
+                    alt="Bali, Indonésie" class="dest-image">
+                <div class="dest-content">
+                    <div class="dest-header">
+                        <div>
+                            <h2>Bali</h2>
+                            <span class="country-tag">Indonésie</span>
+                        </div>
+                        <span class="weather-avg">☀️ 28°C moy.</span>
+                    </div>
+                    <p class="dest-description">La Mecque incontestée des Digital Nomads. Entre rizières, surf, temples
+                        et cafés hyper-connectés, Canggu et Ubud offrent un cadre de vie spirituel et dynamique.</p>
+                    <div class="dest-stats">
+                        <div class="stat-item">
+                            <span class="stat-label">Coût total (Mois)</span>
+                            <span class="stat-value">~ 850 €</span>
+                        </div>
+                        <div class="stat-item">
+                            <span class="stat-label">Communauté</span>
+                            <span class="stat-value">Énorme</span>
+                        </div>
+                        <div class="stat-item">
+                            <span class="stat-label">Internet</span>
+                            <span class="stat-value">Moyen à Bon</span>
+                        </div>
+                        <div class="stat-item">
+                            <span class="stat-label">Meilleure saison</span>
+                            <span class="stat-value">Mai à Octobre</span>
+                        </div>
+                    </div>
+                </div>
+            </article>
+
+            <!-- Carte Lisbonne -->
+            <article class="dest-card">
+                <img src="https://images.unsplash.com/photo-1585208798174-6cedd86e019a?w=800&auto=format&fit=crop&q=80"
+                    alt="Lisbonne, Portugal" class="dest-image">
+                <div class="dest-content">
+                    <div class="dest-header">
+                        <div>
+                            <h2>Lisbonne</h2>
+                            <span class="country-tag">Portugal</span>
+                        </div>
+                        <span class="weather-avg">☀️ 21°C moy.</span>
+                    </div>
+                    <p class="dest-description">Le compromis parfait entre vie européenne, histoire riche et proximité
+                        de l'océan. Les spots de surf sont à 30 minutes de train et la vie nocturne est vibrante.</p>
+                    <div class="dest-stats">
+                        <div class="stat-item">
+                            <span class="stat-label">Coût total (Mois)</span>
+                            <span class="stat-value">~ 1 550 €</span>
+                        </div>
+                        <div class="stat-item">
+                            <span class="stat-label">Communauté</span>
+                            <span class="stat-value">Très importante</span>
+                        </div>
+                        <div class="stat-item">
+                            <span class="stat-label">Internet</span>
+                            <span class="stat-value">Fibre (Excellent)</span>
+                        </div>
+                        <div class="stat-item">
+                            <span class="stat-label">Meilleure saison</span>
+                            <span class="stat-value">Avril à Octobre</span>
+                        </div>
+                    </div>
+                </div>
+            </article>
+
+            <!-- Carte Tulum -->
+            <article class="dest-card">
+                <img src="./ressources/tulum.jpg" alt="Tulum, Mexique" class="dest-image">
+                <div class="dest-content">
+                    <div class="dest-header">
+                        <div>
+                            <h2>Tulum</h2>
+                            <span class="country-tag">Mexique</span>
+                        </div>
+                        <span class="weather-avg">☀️ 27°C moy.</span>
+                    </div>
+                    <p class="dest-description">Un paradis bohème sur la Riviera Maya. Avec ses plages de sable blanc,
+                        ses cenotes mystiques et ses espaces de coworking dans la jungle, c'est l'évasion totale.</p>
+                    <div class="dest-stats">
+                        <div class="stat-item">
+                            <span class="stat-label">Coût total (Mois)</span>
+                            <span class="stat-value">~ 1 300 €</span>
+                        </div>
+                        <div class="stat-item">
+                            <span class="stat-label">Communauté</span>
+                            <span class="stat-value">Très active</span>
+                        </div>
+                        <div class="stat-item">
+                            <span class="stat-label">Internet</span>
+                            <span class="stat-value">Correct</span>
+                        </div>
+                        <div class="stat-item">
+                            <span class="stat-label">Meilleure saison</span>
+                            <span class="stat-value">Déc. à Avril</span>
+                        </div>
+                    </div>
+                </div>
+            </article>
+
+            <!-- Carte Phuket -->
+            <article class="dest-card">
+                <img src="https://images.unsplash.com/photo-1537956965359-7573183d1f57?w=800&auto=format&fit=crop&q=80"
+                    alt="Phuket, Thaïlande" class="dest-image">
+                <div class="dest-content">
+                    <div class="dest-header">
+                        <div>
+                            <h2>Phuket</h2>
+                            <span class="country-tag">Thaïlande</span>
+                        </div>
+                        <span class="weather-avg">☀️ 29°C moy.</span>
+                    </div>
+                    <p class="dest-description">L'île tropicale par excellence. Connue pour ses eaux turquoises, sa
+                        cuisine de rue incroyable à petit prix et ses infrastructures de plus en plus adaptées aux
+                        télétravailleurs.</p>
+                    <div class="dest-stats">
+                        <div class="stat-item">
+                            <span class="stat-label">Coût total (Mois)</span>
+                            <span class="stat-value">~ 750 €</span>
+                        </div>
+                        <div class="stat-item">
+                            <span class="stat-label">Communauté</span>
+                            <span class="stat-value">Moyenne</span>
+                        </div>
+                        <div class="stat-item">
+                            <span class="stat-label">Internet</span>
+                            <span class="stat-value">Bon</span>
+                        </div>
+                        <div class="stat-item">
+                            <span class="stat-label">Meilleure saison</span>
+                            <span class="stat-value">Nov. à Mars</span>
+                        </div>
+                    </div>
+                </div>
+            </article>
+
+        </div>
+
+        <div class="action-container">
+            <a href="index.html" class="btn-submit">🔍 Calculer mon épargne pour ces destinations</a>
+        </div>
+    </main>
+
+</body>
+
+</html>
